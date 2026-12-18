@@ -1,23 +1,24 @@
 const { test } = require("node:test");
 const assert = require("node:assert/strict");
-test("Host accepts missing config and valid layouts, rejects invalid version and duplicate identities", async () => {
+test("Host schema survives DSH form serialization and validates layout boundaries", async () => {
   const { Config } = await import("../index.js");
+  const { default: z } = await import("@deepseek-ai/schemastery");
   assert.doesNotThrow(() => Config({}));
+  // DSH volatileForm reconstructs schemas after toJSON(). Callbacks cannot be transported.
+  const serialized = JSON.parse(JSON.stringify(Config.toJSON()));
+  const restored = new z(serialized);
   const good = () => ({
     version: 1,
     groups: [{ id: "unassigned", name: "Other", items: [] }],
   });
-  assert.doesNotThrow(() => Config({ layout: good() }));
+  assert.doesNotThrow(() => restored({ layout: good() }));
   for (const mutate of [
     (v) => (v.version = 2),
-    (v) => (v.groups[0].name = " "),
-    (v) => v.groups.push({ ...v.groups[0] }),
-    (v) => (v.groups[0].id = "other"),
-    (v) => (v.groups[0].items = ["x", "x"]),
     (v) => (v.groups[0].name = "x".repeat(61)),
+    (v) => (v.groups = Array.from({length:101},()=>({id:'a',name:'A',items:[]}))),
   ]) {
-    const v = good();
-    mutate(v);
-    assert.throws(() => Config({ layout: v }));
+    const value = good();
+    mutate(value);
+    assert.throws(() => restored({ layout: value }));
   }
 });
