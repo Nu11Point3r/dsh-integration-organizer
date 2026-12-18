@@ -1,0 +1,3 @@
+- insert:
+    - id: integration-organizer
+      name: 'dsh-integration-organizer'
