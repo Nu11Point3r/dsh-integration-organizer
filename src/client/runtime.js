@@ -126,6 +126,11 @@ export function applyOrganizer(ctx, React) {
     ).trim();
   }
   function identity(btn, text) {
+    // Preserve identities explicitly saved by older versions, before resolving aliases.
+    const savedLabel = "label:" + text;
+    if (layout.groups.some((group) => group.items.includes(savedLabel))) {
+      return savedLabel;
+    }
     return (
       btn.getAttribute("data-settings-section") ||
       aliases.find((x) => x[1].test(text))?.[0] ||
@@ -178,6 +183,8 @@ export function applyOrganizer(ctx, React) {
     });
   }
   function sync() {
+    // Do not briefly replace a saved layout with defaults during startup/reconnect.
+    if (!ready) return;
     narrow = window.innerWidth < 768;
     const candidate = narrow
       ? null

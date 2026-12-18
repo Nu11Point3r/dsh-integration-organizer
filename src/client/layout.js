@@ -1,6 +1,12 @@
 export const aliases = [
-  ["account", /^(账号|账户|余额|account|balance)$/i],
-  ["general", /^(通用|常规|偏好|general|preferences)$/i],
+  [
+    "account",
+    /^(账号|账户|余额|账号与余额|account|balance|account and balance)$/i,
+  ],
+  [
+    "general",
+    /^(通用|通用设置|常规|偏好|general|general settings|preferences)$/i,
+  ],
   ["models", /^(模型|models)$/i],
   ["agent-presets", /^(agent 预设|agent presets)$/i],
   ["skills-manager", /^(技能|skills)$/i],

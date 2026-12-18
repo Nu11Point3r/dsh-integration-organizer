@@ -89,8 +89,14 @@
 
   // src/client/layout.js
   var aliases = [
-    ["account", /^(账号|账户|余额|account|balance)$/i],
-    ["general", /^(通用|常规|偏好|general|preferences)$/i],
+    [
+      "account",
+      /^(账号|账户|余额|账号与余额|account|balance|account and balance)$/i
+    ],
+    [
+      "general",
+      /^(通用|通用设置|常规|偏好|general|general settings|preferences)$/i
+    ],
     ["models", /^(模型|models)$/i],
     ["agent-presets", /^(agent 预设|agent presets)$/i],
     ["skills-manager", /^(技能|skills)$/i],
@@ -468,6 +474,10 @@
       return (btn.querySelector('[class*="navLabel"]')?.textContent || btn.textContent || "").trim();
     }
     function identity(btn, text) {
+      const savedLabel = "label:" + text;
+      if (layout.groups.some((group) => group.items.includes(savedLabel))) {
+        return savedLabel;
+      }
       return btn.getAttribute("data-settings-section") || aliases.find((x) => x[1].test(text))?.[0] || "label:" + text;
     }
     function status(text, isError = false) {
@@ -516,6 +526,7 @@
       });
     }
     function sync() {
+      if (!ready) return;
       narrow = window.innerWidth < 768;
       const candidate = narrow ? null : document.querySelector(
         '[data-shortcut-modal="settings"] > nav [class*="navList"]'
