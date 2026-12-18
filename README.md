@@ -25,6 +25,24 @@
 
 `npm ci --ignore-scripts && npm run check` 可重现 15 项自动测试：真实客户端模块的 DOM 合同、React 编辑器异步保存，以及 Host schema。测试使用 jsdom 和替代配置服务，不是真实宿主浏览器 E2E。运行时重新加载与 Schema 注册另行检查。真实浏览器视觉、跨浏览器同步与磁盘重启保存验收仍待完成，详情见 COMPATIBILITY.md。
 
+## 开发结构
+
+```text
+src/client/
+  entry.js          # DSH 客户端注册入口
+  runtime.js        # 配置订阅、真实导航适配与生命周期
+  SettingsPage.js   # 分类管理界面
+  layout.js         # 布局校验、入口身份映射与移动规则
+  locales.js        # 中英文文案
+  styles.css        # 页面和导航样式
+scripts/build.mjs   # esbuild 打包
+tests/              # DOM、编辑器与 Host schema 测试
+index.js            # Host 配置 schema 与服务注册
+client.js           # 自动生成的浏览器产物，不手工修改
+```
+
+修改源码后运行 `npm run build`。提交前运行 `npm run format` 和 `npm run check`。发布包包含已构建的客户端文件，安装时不需要运行构建脚本。
+
 ## 数据与隐私
 
 插件仅通过 DSH 自身的配置通道读写布局，不访问浏览器布局存储，不向第三方发送数据、不收集遥测、不读取账号凭据。清除浏览器数据不会删除已保存到 DSH 的布局。停用插件保留 DSH 配置。
