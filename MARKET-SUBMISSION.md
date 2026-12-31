@@ -1,31 +1,40 @@
-# dsh-market submission preparation
-
-## Suggested listing
-
-Name: 集成分类 / Integration organizer
-
-Category suggestion: Interface and productivity
-
-Chinese description: 在独立设置页自定义设置导航分类、入口归属和顺序，通过 DSH 配置服务保存布局。新增入口进入未分类。实验性 DOM 适配，当前声明支持 DSH 0.3.0-rc.3 与 rc.4。
-
-English description: Configure Settings navigation groups, assignments and ordering on a dedicated page. Layouts persist through DSH settings. Experimental DOM adapter for DSH 0.3.0-rc.3 and rc.4.
-
-## Publication blockers, not filled with invented data
-
-- Owner must choose their author/publisher identity; manifest currently uses a generic contributor credit.
-- Public source repository and issue URL have not been created.
-- npm package name availability/ownership has not been established. Alternatively publish an installable GitHub release after validating its installation flow.
-- No screenshot of the real host is included; do not use mock screenshots.
-- Complete real-host checks in COMPATIBILITY.md or disclose their pending status when requesting beta review.
+# dsh-market submission — 0.3.0-beta.6
 
 ## Submission route
 
-The installed dshmarket 1.88.4 README directs submissions to https://github.com/awesome-dsh-plugin/awesome-dsh-plugin via a PR adding a listing. It is not submitted to the market application repository. Re-read the catalog's current contribution requirements immediately before submitting.
+The installed dshmarket 1.89.3 README points submissions to
+https://github.com/awesome-dsh-plugin/awesome-dsh-plugin via a PR that adds one file under
+`data/plugins/`. Re-read the catalog's current `contributing.md` immediately before submitting.
 
-## Draft PR body
+## Catalog entry
 
-Adds Integration organizer (public beta), an MIT-licensed plugin for configurable Settings navigation groups. It retains host buttons/pages, saves layout through DSH settings/configForms, and supports settings-page-only configuration (no dragging).
+File: `data/plugins/Nu11Point3r__dsh-integration-organizer.yml`
 
-Compatibility and test limits are documented: DOM/React/schema automated tests pass; real-host browser acceptance is pending. Supported host declarations are limited to 0.3.0-rc.3 and rc.4. Unknown entries use display-label identity; CSS visual order retains native Tab order.
+```yaml
+url: https://github.com/Nu11Point3r/dsh-integration-organizer
+name: Nu11Point3r/dsh-integration-organizer
+category: ui
+description:
+  en: Configure groups, assignments and order for Settings navigation on a dedicated page, with layouts saved through DSH settings.
+  zh: 在独立设置页自定义设置导航的分组、入口归属和顺序，布局通过 DSH 设置保存。
+```
 
-Before sending, add the real repository/install/release links and publisher identity. No external publication or PR has been performed by this preparation.
+## Prerequisites
+
+- Public repository: https://github.com/Nu11Point3r/dsh-integration-organizer
+- `package.json` declares `dsh.bundle.patch` and ships `cordis.patch.yml`.
+- Repository created 2026-12-18 (> 1 day old).
+- GitHub topic `dsh-plugin`: required before submission.
+- Tests: 15 automated tests pass; Host loads as active on DSH 0.4.0-rc.2; real-browser acceptance on 0.4.0-rc.2 is not yet recorded.
+- npm package: optional; not published yet.
+- Icon is SVG; the catalog `icon:` field only accepts raster, so it is omitted and the storefront falls back to the owner avatar. Screenshots are not yet declared.
+
+## PR title
+
+Add Nu11Point3r/dsh-integration-organizer
+
+## PR body
+
+Adds Integration organizer (public beta), an MIT-licensed plugin for configurable Settings navigation groups. It keeps the host's original buttons and pages, saves layouts through DSH settings, and configures everything on a dedicated settings page.
+
+15 DOM/React/schema automated tests pass. The Host bundle loads as active on DSH 0.4.0-rc.2; real-browser acceptance on that version is still pending and is disclosed in COMPATIBILITY.md. Unknown entries use display-label identity, and CSS visual order keeps the native Tab order.

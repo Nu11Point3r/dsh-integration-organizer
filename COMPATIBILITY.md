@@ -1,6 +1,6 @@
-# Compatibility report — 0.3.0-beta.5
+# Compatibility report — 0.3.0-beta.6
 
-Date: 2026-12-18
+Date: 2026-12-31
 
 ## Scope and evidence
 
@@ -8,6 +8,7 @@ Date: 2026-12-18
 | --- | --- | --- |
 | DSH 0.3.0-rc.3 | Earlier local plugin activation and API/source checks | Previously loaded; latest beta not rerun on this version |
 | DSH 0.3.0-rc.4 | Current runtime; settings/configForms and navigation source inspected | Activation/Schema checked separately; see release notes |
+| DSH 0.4.0-rc.2 | `engines.dsh` widened; Host bundle accepted and row active | Loaded; browser acceptance not rerun |
 | Codex UI 2.4.23 | Original DOM selectors and grouping implementation inspected | Adaptation target |
 | Codex UI 2.4.24 | Grouping observer inspected: regroup on direct child-list changes, not style changes | Adaptation target |
 | 767/768 px | jsdom resize contract | Pass; narrow navigation released, wide navigation rebound |

@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.3.0-beta.6 — DSH range and release metadata
+
+- Widen `engines.dsh` to `>=0.2.2-rc.1 <0.5.0-0`; Host loads as active on DSH 0.4.0-rc.2.
+- Add repository, homepage, bugs and author metadata for npm and plugin catalog linking.
+- Prepare the awesome-dsh-plugin catalog entry.
+
 ## 0.3.0-beta.5 — Compatibility hardening
 
 - Explicitly accept DSH rc.3 and rc.4; preserve existing layout schema and namespace.
